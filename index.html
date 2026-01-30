@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vintage Cafe</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="header">
+    <div class="header-center">
+      <span class="brand-logo">☕</span>
+      <h1 class="brand-name">Vintage Cafe</h1>
+    </div>
+    <nav class="nav">
+      <button class="nav-link active" data-section="menu-section">Menu</button>
+      <button class="nav-link" data-section="cart-section">Cart & Billing</button>
+      <button class="nav-link admin-only" data-section="manage-section">Manage Menu</button>
+      <button class="nav-link admin-only" data-section="reports-section">Reports</button>
+      <button id="admin-toggle" class="btn tertiary">Admin</button>
+    </nav>
+  </header>
+
+  <main class="main">
+    <section id="menu-section" class="section visible">
+      <h2>Menu</h2>
+      <p class="section-hint">Click an item to add it to the cart.</p>
+      <div id="menu-list" class="menu-list"></div>
+    </section>
+
+    <section id="cart-section" class="section">
+      <h2>Cart & Billing</h2>
+      <div class="cart-layout">
+        <div class="cart-panel">
+          <h3>Current Cart</h3>
+          <div id="cart-items" class="cart-items"></div>
+          <div class="cart-summary">
+            <div class="summary-row">
+              <span>Total Amount</span>
+              <span id="cart-total">₹0</span>
+            </div>
+            <div class="cart-actions">
+              <button id="btn-clear-cart" class="btn secondary">Clear Cart</button>
+              <button id="btn-pay" class="btn primary">Pay Now</button>
+            </div>
+            <p id="cart-message" class="message"></p>
+          </div>
+        </div>
+        <div class="bill-panel">
+          <h3>Bill & QR Pay</h3>
+          <div id="bill-details" class="bill-details">
+            <p>Complete a payment to see the bill and QR.</p>
+          </div>
+          <div id="qr-pay-container" class="qr-pay-container">
+            <img id="google-pay-qr" src="assets/google-pay-qr.png" alt="Scan to pay with Google Pay" class="qr-pay-image" />
+            <p class="qr-pay-label">Scan to pay with Google Pay</p>
+          </div>
+          <button id="btn-print-bill" class="btn tertiary" disabled>Print Bill</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="manage-section" class="section">
+      <h2>Manage Menu</h2>
+      <div class="manage-layout">
+        <form id="menu-form" class="menu-form">
+          <input type="hidden" id="menu-id" />
+          <div class="form-field">
+            <label for="menu-name">Name</label>
+            <input type="text" id="menu-name" required />
+          </div>
+          <div class="form-field">
+            <label for="menu-price">Price (₹)</label>
+            <input type="number" id="menu-price" min="0" step="1" required />
+          </div>
+          <div class="form-field">
+            <label for="menu-image">Image URL</label>
+            <input type="url" id="menu-image" placeholder="https://..." />
+          </div>
+          <div class="form-field-inline">
+            <label for="menu-active">Active</label>
+            <input type="checkbox" id="menu-active" checked />
+          </div>
+          <div class="form-actions">
+            <button type="submit" id="btn-add-update" class="btn primary">Add Item</button>
+            <button type="button" id="btn-clear-form" class="btn secondary">Clear Form</button>
+            <button type="button" id="btn-delete-item" class="btn danger" disabled>Delete Item</button>
+          </div>
+          <p id="menu-form-message" class="message"></p>
+        </form>
+        <div class="manage-table-wrapper">
+          <table class="table" id="manage-table">
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Price (₹)</th>
+                <th>Active</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="reports-section" class="section">
+      <h2>Monthly Sales Report</h2>
+      <div class="reports-controls">
+        <label for="report-month">Select Month</label>
+        <input type="month" id="report-month" />
+      </div>
+      <div class="reports-summary">
+        <p>Total Bills: <span id="report-bill-count">0</span></p>
+        <p>Total Sales: <span id="report-total-sales">₹0</span></p>
+      </div>
+      <div class="reports-table-wrapper">
+        <table class="table" id="report-items-table">
+          <thead>
+            <tr>
+              <th>Item</th>
+              <th>Quantity Sold</th>
+              <th>Total Amount (₹)</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p id="report-message" class="message"></p>
+    </section>
+  </main>
+
+  <div id="print-bill-container" class="print-bill-container">
+    <h1>Vintage Cafe</h1>
+    <p id="print-bill-date"></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Item</th>
+          <th>Qty</th>
+          <th>Price (₹)</th>
+          <th>Amount (₹)</th>
+        </tr>
+      </thead>
+      <tbody id="print-bill-items"></tbody>
+    </table>
+    <p id="print-bill-total" class="print-total-amount"></p>
+    <p>Thank you! Scan QR to pay with Google Pay.</p>
+  </div>
+</body>
+</html>
